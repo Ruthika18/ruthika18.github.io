@@ -8,6 +8,7 @@ const eslintConfig = defineConfig([
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:
+    "assets/**", // Preserved legacy site assets, not part of the Next.js app.
     ".next/**",
     "out/**",
     "build/**",
