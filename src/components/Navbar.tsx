@@ -11,7 +11,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
-  const activeSection = pathname.startsWith("/projects/") ? "/work" : pathname;
+  const activeSection = pathname.startsWith("/projects/") ? "/work" : pathname.replace(/\/$/, "") || "/";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);

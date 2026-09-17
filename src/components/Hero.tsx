@@ -88,15 +88,22 @@ export function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.7 }}
-            className="mt-16 flex gap-10 border-t border-border pt-8"
+            className="mt-16 flex flex-wrap gap-x-10 gap-y-6 border-t border-border pt-8"
           >
             {[
-              { value: "15+", label: "Dashboards Built" },
-              { value: "5+", label: "Years in BI" },
-              { value: "200+", label: "Stakeholders Served" },
+              { value: "2+ Years", label: "Analytics Experience" },
+              { value: "3 Domains", label: "Industry Experience" },
+              { value: "SQL • BI • AI", label: "Analytics Toolkit" },
             ].map((stat) => (
               <div key={stat.label}>
-                <p className="text-2xl font-bold text-primary">{stat.value}</p>
+                <p className="text-2xl font-bold text-primary">
+                  {stat.label === "Analytics Toolkit" ? (
+                    <>
+                      SQL <span className="inline-block align-middle text-xs">•</span>{" "}
+                      BI <span className="inline-block align-middle text-xs">•</span> AI
+                    </>
+                  ) : stat.value}
+                </p>
                 <p className="text-sm text-muted">{stat.label}</p>
               </div>
             ))}
