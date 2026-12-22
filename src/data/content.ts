@@ -19,63 +19,83 @@ export type Project = {
   title: string;
   subtitle: string;
   description: string;
+  introduction: string[];
   status: string;
   logo: string;
   category: string;
   tags: string[];
-  details: { title: string; body: string }[];
+  details: { title: string; paragraphs: string[] }[];
+  photo?: { src: string; alt: string; caption: string; width: number; height: number };
   github?: string;
+  demo?: string;
 };
 
 export const projects: Project[] = [
   {
     slug: "avail",
     title: "Avail",
-    subtitle: "Find the benefits you might be missing.",
+    subtitle: "Helping people discover benefits and opportunities they might be missing.",
     description:
-      "There are so many public benefits and free opportunities that people never hear about, even when they may qualify. I built Avail to make those opportunities easier to find. It takes a few details about a person, researches relevant programs in their state, and explains the eligibility requirements with links to official sources.",
+      "I've always found it interesting how much useful information is available online, yet finding something relevant to your own situation can be surprisingly difficult. That was the idea behind Avail.",
+    introduction: [
+      "I've always found it interesting how much useful information is available online, yet finding something relevant to your own situation can be surprisingly difficult.",
+      "That was the idea behind Avail. I wanted to build something where people could share a little about themselves and discover government benefits, healthcare assistance, educational programs, and other opportunities they might not have known about.",
+    ],
     status: "Personal project · Proof of concept",
     logo: "/projects/avail.png",
     category: "AI for Social Good",
     tags: ["Python", "Streamlit", "Tavily", "OpenAI", "Pydantic"],
     details: [
       {
-        title: "The problem",
-        body: "Finding out what support is available can mean searching across dozens of government websites, reading complicated eligibility criteria, and still not knowing where to start. I wanted to make that discovery process more approachable for people looking for healthcare, financial assistance, education, career support, and other local opportunities.",
+        title: "What I worked on",
+        paragraphs: [
+          "One of the most interesting parts of building Avail was figuring out how to make its recommendations reliable. I didn't want an AI model simply telling someone they qualified for a program without any evidence.",
+          "I used live web research, official sources, and eligibility validation to help people understand what they might qualify for and where they could learn more.",
+        ],
       },
       {
-        title: "How I built it",
-        body: "Avail uses an LLM to plan searches, Tavily to research current program information, and structured extraction to turn official sources into comparable eligibility criteria. I added source-authority ranking and rule-based checks to verify quotes, numbers, and links before matching programs to a person's profile. It is designed to cover all 50 states and Washington, DC without relying on a static benefits database.",
-      },
-      {
-        title: "Designing for trust",
-        body: "I wanted the app to be honest about what it does not know. It distinguishes between likely eligibility, potential eligibility, missing information, and unmet requirements, instead of pretending to make an official determination. It does not ask for an SSN or store personal profiles. Avail is a discovery prototype, not an official eligibility or application service.",
+        title: "What I took away",
+        paragraphs: [
+          "For me, Avail was an opportunity to experiment with AI while working on a problem that could genuinely be useful to someone.",
+        ],
       },
     ],
   },
   {
     slug: "clarity",
     title: "Clarity",
-    subtitle: "A sales and marketing assistant for small businesses.",
+    subtitle: "An AI-powered sales and marketing assistant for small businesses.",
     description:
-      "What if a small business owner had someone helping them find their next customer, even when they couldn't afford a sales team? My team and I built Clarity to do just that. It uses live web research to discover local events, understand the competition, and draft personalized outreach, giving owners more time to focus on running their businesses.",
+      "I built Clarity with my team at the Claude × Tavily Build Day in Seattle. We wanted to explore how AI could help small business owners who don't necessarily have the time or resources for a dedicated sales and marketing team.",
+    introduction: [
+      "I built Clarity with my team at the Claude × Tavily Build Day in Seattle. We wanted to explore how AI could help small business owners who don't necessarily have the time or resources for a dedicated sales and marketing team.",
+      "Clarity helps them find local events, research competitors, and draft outreach messages.",
+    ],
     status: "Hackathon team project · 5th of 29 teams",
     logo: "/projects/clarity.png",
     category: "Agentic AI",
     tags: ["Python", "Claude", "Tavily", "Streamlit"],
     github: "https://github.com/maherjames89/Clarity",
+    demo: "https://github.com/maherjames89/Clarity#demo",
+    photo: {
+      src: "/projects/clarity-team.jpg",
+      alt: "Clarity team together at the Seattle Build Day hackathon",
+      caption: "With my team at the Claude × Tavily Build Day in Seattle, December 2026.",
+      width: 1024,
+      height: 768,
+    },
     details: [
       {
-        title: "The problem",
-        body: "A one-person business rarely has a dedicated sales or marketing team. Owners can miss a neighborhood market, pop-up, or partnership simply because they do not have time to look for it. Clarity started as a way to make the research that larger teams take for granted accessible to those owners.",
+        title: "What I worked on",
+        paragraphs: [
+          "I was responsible for building the Events feature. Finding events was one thing, but figuring out whether an event was actually relevant to a particular business was a much more interesting problem. I considered factors like the business's target audience, budget, vendor fees, and application deadlines.",
+        ],
       },
       {
-        title: "My contribution",
-        body: "At the Claude × Tavily Seattle Build Day on December 12, 2026, I owned the Events feature. I worked on finding relevant upcoming local events, ranking opportunities by business fit and budget, and presenting dates, fees, deadlines, application information, and source links so owners could decide what to pursue without doing the research from scratch.",
-      },
-      {
-        title: "What we built together",
-        body: "The hackathon prototype brought together event discovery, competitor research, business feasibility, and outreach drafting using Claude, Tavily, Python, and Streamlit. We designed it to rely on retrieved sources rather than invented dates or prices. Our team finished 5th out of 29 teams, and the public project has since evolved into a React and FastAPI application.",
+        title: "Building together",
+        paragraphs: [
+          "It was a really fun experience working with people from different technical backgrounds, and we ended up placing 5th out of 29 teams!",
+        ],
       },
     ],
   },

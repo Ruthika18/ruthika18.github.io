@@ -160,3 +160,24 @@ a:focus-visible, button:focus-visible {
     transform: none;
   }
 }
+
+/* Project-specific color accents; navigation and the site font stay unchanged. */
+.project-theme-avail {
+  --project-accent: #087348;
+  --project-tint: #e8f6ed;
+}
+
+.project-theme-clarity {
+  --project-accent: #344ab8;
+  --project-tint: #edf0ff;
+}
+
+.project-story-copy p {
+  color: #382e4a;
+  font-size: clamp(1.0625rem, 1.5vw, 1.125rem);
+  line-height: 1.8;
+}
+
+.project-story-copy p + p {
+  margin-top: 1.1rem;
+}
