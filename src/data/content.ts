@@ -17,60 +17,67 @@ export const site = {
 export type Project = {
   slug: string;
   title: string;
+  subtitle: string;
   description: string;
-  impact: string;
-  tags: string[];
-  featured?: boolean;
+  status: string;
+  logo: string;
   category: string;
+  tags: string[];
+  details: { title: string; body: string }[];
+  github?: string;
 };
 
 export const projects: Project[] = [
   {
-    slug: "executive-kpi-dashboard",
-    title: "Executive KPI Dashboard",
+    slug: "avail",
+    title: "Avail",
+    subtitle: "Find the benefits you might be missing.",
     description:
-      "Designed a real-time executive dashboard consolidating revenue, retention, and operational metrics into a single source of truth for leadership.",
-    impact: "Reduced reporting time by 80% across 4 departments",
-    tags: ["Tableau", "SQL", "dbt"],
-    featured: true,
-    category: "Dashboard Design",
+      "There are so many public benefits and free opportunities that people never hear about, even when they may qualify. I built Avail to make those opportunities easier to find. It takes a few details about a person, researches relevant programs in their state, and explains the eligibility requirements with links to official sources.",
+    status: "Personal project · Proof of concept",
+    logo: "/projects/avail.png",
+    category: "AI for Social Good",
+    tags: ["Python", "Streamlit", "Tavily", "OpenAI", "Pydantic"],
+    details: [
+      {
+        title: "The problem",
+        body: "Finding out what support is available can mean searching across dozens of government websites, reading complicated eligibility criteria, and still not knowing where to start. I wanted to make that discovery process more approachable for people looking for healthcare, financial assistance, education, career support, and other local opportunities.",
+      },
+      {
+        title: "How I built it",
+        body: "Avail uses an LLM to plan searches, Tavily to research current program information, and structured extraction to turn official sources into comparable eligibility criteria. I added source-authority ranking and rule-based checks to verify quotes, numbers, and links before matching programs to a person's profile. It is designed to cover all 50 states and Washington, DC without relying on a static benefits database.",
+      },
+      {
+        title: "Designing for trust",
+        body: "I wanted the app to be honest about what it does not know. It distinguishes between likely eligibility, potential eligibility, missing information, and unmet requirements, instead of pretending to make an official determination. It does not ask for an SSN or store personal profiles. Avail is a discovery prototype, not an official eligibility or application service.",
+      },
+    ],
   },
   {
-    slug: "customer-churn-model",
-    title: "Customer Churn Prediction Pipeline",
+    slug: "clarity",
+    title: "Clarity",
+    subtitle: "A sales and marketing assistant for small businesses.",
     description:
-      "Built an end-to-end analytics pipeline that surfaces at-risk accounts weekly, giving account teams actionable insights before churn happens.",
-    impact: "Identified 200+ at-risk accounts in first quarter",
-    tags: ["Python", "Looker", "BigQuery"],
-    featured: true,
-    category: "Predictive Analytics",
-  },
-  {
-    slug: "self-serve-analytics",
-    title: "Self-Serve Analytics Portal",
-    description:
-      "Created a governed self-serve layer so business teams could explore data independently without waiting on analyst requests.",
-    impact: "Cut ad-hoc request backlog by 60%",
-    tags: ["Power BI", "Semantic Layer", "Governance"],
-    category: "Analytics Engineering",
-  },
-  {
-    slug: "marketing-attribution",
-    title: "Multi-Touch Attribution Model",
-    description:
-      "Developed a attribution framework connecting marketing spend to pipeline, giving the growth team clarity on channel ROI.",
-    impact: "Reallocated $150K budget to top-performing channels",
-    tags: ["SQL", "dbt", "Looker"],
-    category: "Marketing Analytics",
-  },
-  {
-    slug: "ops-efficiency-tracker",
-    title: "Operations Efficiency Tracker",
-    description:
-      "Automated daily ops reporting with anomaly detection alerts, replacing manual spreadsheet workflows across three teams.",
-    impact: "Saved 15+ hours per week in manual reporting",
-    tags: ["Tableau", "Airflow", "PostgreSQL"],
-    category: "Operations Analytics",
+      "What if a small business owner had someone helping them find their next customer, even when they couldn't afford a sales team? My team and I built Clarity to do just that. It uses live web research to discover local events, understand the competition, and draft personalized outreach, giving owners more time to focus on running their businesses.",
+    status: "Hackathon team project · 5th of 29 teams",
+    logo: "/projects/clarity.png",
+    category: "Agentic AI",
+    tags: ["Python", "Claude", "Tavily", "Streamlit"],
+    github: "https://github.com/maherjames89/Clarity",
+    details: [
+      {
+        title: "The problem",
+        body: "A one-person business rarely has a dedicated sales or marketing team. Owners can miss a neighborhood market, pop-up, or partnership simply because they do not have time to look for it. Clarity started as a way to make the research that larger teams take for granted accessible to those owners.",
+      },
+      {
+        title: "My contribution",
+        body: "At the Claude × Tavily Seattle Build Day on December 12, 2026, I owned the Events feature. I worked on finding relevant upcoming local events, ranking opportunities by business fit and budget, and presenting dates, fees, deadlines, application information, and source links so owners could decide what to pursue without doing the research from scratch.",
+      },
+      {
+        title: "What we built together",
+        body: "The hackathon prototype brought together event discovery, competitor research, business feasibility, and outreach drafting using Claude, Tavily, Python, and Streamlit. We designed it to rely on retrieved sources rather than invented dates or prices. Our team finished 5th out of 29 teams, and the public project has since evolved into a React and FastAPI application.",
+      },
+    ],
   },
 ];
 

@@ -9,7 +9,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Projects preview />
+        <Projects />
       </main>
       <Footer />
     </>
