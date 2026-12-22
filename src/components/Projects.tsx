@@ -17,7 +17,7 @@ export function Projects({ standalone = false }: { standalone?: boolean }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
         >
-          <Heading id="work-heading" className="text-3xl font-bold tracking-tight text-primary sm:text-4xl">
+          <Heading id="work-heading" className="text-4xl font-extrabold tracking-tight text-primary sm:text-5xl">
             Featured Work
           </Heading>
         </motion.div>
@@ -34,7 +34,7 @@ export function Projects({ standalone = false }: { standalone?: boolean }) {
             >
               <Link
                 href={`/projects/${project.slug}`}
-                className={`project-theme-${project.slug} project-color-card group gradient-border flex h-full flex-col rounded-2xl p-6 sm:p-8 transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/10`}
+                className="project-color-card group gradient-border flex h-full flex-col rounded-2xl p-6 sm:p-8 transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/10"
               >
                 <div className="flex items-start gap-4">
                   <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl border border-border bg-white p-2 shadow-sm sm:h-28 sm:w-28">
@@ -48,7 +48,7 @@ export function Projects({ standalone = false }: { standalone?: boolean }) {
                     />
                   </div>
                   <div className="min-w-0 flex-1 pt-1">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[var(--project-accent)]">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-primary">
                       {project.category}
                     </p>
                     <h3 className="mt-2 text-3xl font-extrabold tracking-tight group-hover:text-primary transition-colors sm:text-4xl">
@@ -65,8 +65,8 @@ export function Projects({ standalone = false }: { standalone?: boolean }) {
                   />
                 </div>
 
-                <p className="mt-5 self-start rounded-lg bg-[var(--project-tint)] px-3 py-1.5 text-sm font-semibold text-[var(--project-accent)]">{project.status}</p>
-                <p className="mt-4 flex-1 text-[1.025rem] leading-[1.8] text-[#3d344f]">
+                <p className="mt-5 self-start rounded-lg bg-primary/10 px-3 py-1.5 text-sm font-semibold text-primary">{project.status}</p>
+                <p className="portfolio-card-copy mt-4 flex-1">
                   {project.description}
                 </p>
 
@@ -74,7 +74,7 @@ export function Projects({ standalone = false }: { standalone?: boolean }) {
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full bg-background px-3 py-1 text-xs font-medium text-muted border border-border"
+                      className="rounded-full bg-background px-3 py-1 text-xs font-semibold text-muted border border-border"
                     >
                       {tag}
                     </span>

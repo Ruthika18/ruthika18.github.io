@@ -3,7 +3,8 @@
 :root {
   --background: #f8f7ff;
   --foreground: #1a1033;
-  --muted: #6b6280;
+  --muted: #574e68;
+  --body-copy: #352c48;
   --primary: #5b21b6;
   --primary-light: #7c3aed;
   --accent: #d97706;
@@ -161,23 +162,23 @@ a:focus-visible, button:focus-visible {
   }
 }
 
-/* Project-specific color accents; navigation and the site font stay unchanged. */
-.project-theme-avail {
-  --project-accent: #087348;
-  --project-tint: #e8f6ed;
-}
-
-.project-theme-clarity {
-  --project-accent: #344ab8;
-  --project-tint: #edf0ff;
-}
-
-.project-story-copy p {
-  color: #382e4a;
+/* Shared reading styles for About and the project stories. */
+.portfolio-prose p {
+  color: var(--body-copy);
   font-size: clamp(1.0625rem, 1.5vw, 1.125rem);
+  font-weight: 500;
   line-height: 1.8;
+  letter-spacing: -0.012em;
 }
 
-.project-story-copy p + p {
+.portfolio-prose p + p {
   margin-top: 1.1rem;
+}
+
+.portfolio-card-copy {
+  color: var(--body-copy);
+  font-size: 1.025rem;
+  font-weight: 500;
+  line-height: 1.75;
+  letter-spacing: -0.01em;
 }

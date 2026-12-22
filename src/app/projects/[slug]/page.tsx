@@ -22,7 +22,7 @@ export default async function ProjectPage({
   return (
     <>
       <Navbar />
-      <main className={`project-theme-${project.slug} pt-28 pb-24`}>
+      <main className="pt-28 pb-24">
         <article className="mx-auto max-w-4xl px-5 sm:px-8">
           <Link
             href="/work"
@@ -45,7 +45,7 @@ export default async function ProjectPage({
                 />
               </div>
               <div className="min-w-0">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--project-accent)] sm:text-sm">
+                <p className="text-xs font-semibold uppercase tracking-wider text-primary sm:text-sm">
                   {project.category}
                 </p>
                 <h1 className="mt-2 text-5xl font-extrabold tracking-tight text-foreground sm:text-6xl">
@@ -57,13 +57,13 @@ export default async function ProjectPage({
               </div>
             </div>
 
-            <p className="mt-6 inline-flex rounded-lg bg-[var(--project-tint)] px-3 py-1.5 text-sm font-semibold text-[var(--project-accent)]">{project.status}</p>
+            <p className="mt-6 inline-flex rounded-lg bg-primary/10 px-3 py-1.5 text-sm font-semibold text-primary">{project.status}</p>
 
             <div className="mt-6 flex flex-wrap gap-2" aria-label="Technologies">
               {project.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full bg-background px-3 py-1.5 text-xs font-semibold text-[#554b66] border border-border"
+                  className="rounded-full bg-background px-3 py-1.5 text-xs font-semibold text-muted border border-border"
                 >
                   {tag}
                 </span>
@@ -90,7 +90,7 @@ export default async function ProjectPage({
           </header>
 
           <div className="mx-auto mt-10 max-w-[68ch]">
-            <section aria-label="How it started" className="project-story-copy">
+            <section aria-label="How it started" className="portfolio-prose">
               {project.introduction.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -98,8 +98,8 @@ export default async function ProjectPage({
 
             <div className="mt-10 space-y-10">
               {project.details.map((detail) => (
-                <section key={detail.title} className="project-story-copy">
-                  <h2 className="mb-4 text-2xl font-bold tracking-tight text-[var(--project-accent)] sm:text-[1.7rem]">{detail.title}</h2>
+                <section key={detail.title} className="portfolio-prose">
+                  <h2 className="mb-4 text-2xl font-bold tracking-tight text-primary sm:text-[1.7rem]">{detail.title}</h2>
                   {detail.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}

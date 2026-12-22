@@ -34,12 +34,12 @@ export function About({ standalone = false }: { standalone?: boolean }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.5 }}
-          className="max-w-3xl"
+          className="max-w-4xl"
         >
-          <Heading id="about-heading" className="text-3xl font-bold tracking-tight text-primary sm:text-4xl">
+          <Heading id="about-heading" className="text-4xl font-extrabold tracking-tight text-primary sm:text-5xl">
             About
           </Heading>
-          <div className="mt-6 max-w-prose space-y-5 text-base leading-7 text-muted">
+          <div className="portfolio-prose mt-7 max-w-[72ch]">
             <p>
               My most favorite part about doing Business Intelligence is making
               information accessible to everyone who needs it. I believe that
@@ -58,7 +58,7 @@ export function About({ standalone = false }: { standalone?: boolean }) {
           </div>
         </motion.div>
 
-        <div className="mt-10 grid gap-5 lg:grid-cols-3">
+        <div className="mt-12 grid gap-5 lg:grid-cols-3">
           {highlights.map((item, i) => (
             <motion.div
               key={item.title}
@@ -71,8 +71,8 @@ export function About({ standalone = false }: { standalone?: boolean }) {
               <div className="mb-5 inline-flex rounded-xl bg-primary/10 p-3 text-primary">
                 <item.icon size={22} aria-hidden="true" />
               </div>
-              <h3 className="text-lg font-semibold tracking-tight text-foreground">{item.title}</h3>
-              <p className="mt-3 text-base leading-7 text-muted">
+              <h3 className="text-xl font-bold tracking-tight text-foreground">{item.title}</h3>
+              <p className="portfolio-card-copy mt-3">
                 {item.description}
               </p>
             </motion.div>
